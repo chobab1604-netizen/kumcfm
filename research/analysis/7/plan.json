@@ -1,0 +1,63 @@
+{
+  "issue_number": 7,
+  "study_id": "study-7",
+  "created_at": "2026-12-18T02:42:03+00:00",
+  "reference_paper": "arxiv:2612.27086v1",
+  "research_question": "촬영 방향(AP/PA)별 영상 수와 예측 오류가 어떻게 다른가요?",
+  "record_unit": "흉부 X선 영상 1장",
+  "cohort_criteria": {
+    "inclusion": [
+      "승인 조회 demo_cohort_by_view의 대상"
+    ],
+    "exclusion": [
+      "승인 조회 조건 밖의 기록"
+    ]
+  },
+  "comparisons": [
+    {
+      "name": "촬영 방향",
+      "column": "view_position",
+      "values": [
+        "AP",
+        "PA"
+      ]
+    }
+  ],
+  "metrics": [
+    "그룹별 영상 건수",
+    "소견 없음(No Finding) 라벨 비율",
+    "ZeroR 정확도",
+    "ZeroR 민감도",
+    "ZeroR 특이도"
+  ],
+  "planned_model": {
+    "name": "demo-cpu-majority-baseline",
+    "runtime": "github-actions-cpu",
+    "is_substitute": true
+  },
+  "limitations": [
+    "요약표만으로 그룹별 교차 분포나 정답의 정확성을 확인할 수 없습니다."
+  ],
+  "cannot_conclude": [
+    "관찰된 차이가 원인이라는 결론을 내릴 수 없습니다.",
+    "편향의 존재나 원인을 전제하지 않으며 논문 영상 모델의 재현 여부를 판단하지 않습니다.",
+    "라벨 빈도와 기준선 성능은 직접 비교하지 않습니다.",
+    "논문 성능과 집계 빈도 또는 대체 모델 점수를 직접 비교할 수 없습니다."
+  ],
+  "approval_basis": {
+    "issue_hash": "1e4e54c8b6d3185c82f5829849d962936b8c9a3a68e1580f417b4aaf366c2303",
+    "history": "research/recommended/2026-12-18/candidates.json",
+    "question": "미입력",
+    "query": "demo_cohort_by_view",
+    "focus": "전체 비교",
+    "extra": "없음",
+    "inputs": {
+      "research/config.json": "eb2634a8caece6e75d79b81b571d7bfddb2a42898877f329f03dccda03bb228c",
+      "research/analysis/_profile/data-profile.json": "005ef63c2c558eabb7c197b6f5638a6660b9db4e4273ef974fafeb574603f57b",
+      "research/queries/demo_cohort_by_view.sql": "98f9819573ee9073e50810aef98e72542a96ba85efd17723508d1e0c65edc46b",
+      "research/scripts/prepare_model_input.sh": "48c6033f8cebba0dc0ad12165e054759fc67893da7b44e5289924176f103f825"
+    },
+    "request_hash": "a1ddc607b8aa389debf550f3d00a1ff994667efff868817f5298f759b39f2e43",
+    "url": "https://arxiv.org/abs/2612.27086v1"
+  }
+}
